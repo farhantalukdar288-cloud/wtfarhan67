@@ -137,6 +137,31 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
       return res.json({ ok: true });
     }
 
+    // 3 Shots answers (one record per attempt, updated after each pick)
+    if (cleanPath === '/api/quiz' && httpMethod === 'POST') {
+      const id = String(body.id || '');
+      if (!/^[a-z0-9-]{8,40}$/.test(id)) throw new Error('Invalid attempt.');
+      const answers = (Array.isArray(body.answers) ? body.answers : [])
+        .slice(0, 3)
+        .map((a: any) => String(a).slice(0, 5));
+      await sb('kv_store', {
+        method: 'POST',
+        headers: { Prefer: 'resolution=merge-duplicates,return=representation' },
+        body: JSON.stringify({
+          key: `quiz:${id}`,
+          value: { id, answers, updatedAt: new Date().toISOString() },
+        }),
+      });
+      return res.json({ ok: true });
+    }
+
+    if (cleanPath.startsWith('/api/quiz/') && httpMethod === 'DELETE') {
+      checkAdmin(body.password);
+      const id = cleanPath.replace('/api/quiz/', '');
+      await sb(`kv_store?key=eq.quiz:${encodeURIComponent(id)}`, { method: 'DELETE' });
+      return res.json({ ok: true });
+    }
+
     // 6. Admin Dashboard
     if (cleanPath === '/api/admin' || cleanPath === '/api/admin-notes') {
       checkAdmin(body.password);
@@ -161,7 +186,11 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
         .filter((r: any) => r.key.startsWith('movie:'))
         .map((r: any) => r.value)
         .sort((a: any, b: any) => b.createdAt.localeCompare(a.createdAt));
-      return res.json({ notes, sessions, visits, tracks, movies });
+      const quiz = rows
+        .filter((r: any) => r.key.startsWith('quiz:'))
+        .map((r: any) => r.value)
+        .sort((a: any, b: any) => b.updatedAt.localeCompare(a.updatedAt));
+      return res.json({ notes, sessions, visits, tracks, movies, quiz });
     }
 
     // 7. Secret Wall (Shared Public Wall via Supabase kv_store)

@@ -202,7 +202,7 @@ export default function Quiz() {
           text-align: center;
         }
         .quiz-kicker {
-          color: #b7e578;
+          color: #ff2d36;
           font-size: 11px;
           font-weight: 800;
           letter-spacing: 2.4px;
@@ -214,7 +214,7 @@ export default function Quiz() {
         }
         .quiz h1 em {
           font-style: normal;
-          color: #b7e578;
+          color: #ff2d36;
         }
         .quiz-card {
           padding: 28px 20px;
@@ -260,8 +260,8 @@ export default function Quiz() {
           transition: left 0.3s ease, top 0.3s ease;
         }
         .quiz-option.is-right {
-          border-color: #b7e578;
-          color: #b7e578;
+          border-color: #ff2d36;
+          color: #ff2d36;
         }
         .quiz-option.is-wrong {
           border-color: #f87171;
@@ -272,14 +272,14 @@ export default function Quiz() {
         }
         .quiz-score {
           font-size: 64px;
-          color: #b7e578;
+          color: #ff2d36;
         }
         .quiz-next {
           padding: 12px 26px;
           border: 0;
           border-radius: 999px;
-          background: #b7e578;
-          color: #10120c;
+          background: #ff2d36;
+          color: #ffffff;
           font-weight: 800;
           cursor: pointer;
         }

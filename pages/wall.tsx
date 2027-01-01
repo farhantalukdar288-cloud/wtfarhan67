@@ -392,8 +392,8 @@ export default function SecretWallPage() {
           cursor: pointer;
         }
         .wall-tag.is-active {
-          border-color: #b7e578;
-          color: #b7e578;
+          border-color: #ff2d36;
+          color: #ff2d36;
         }
         .wall-form input,
         .wall-form textarea {

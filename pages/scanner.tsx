@@ -143,7 +143,7 @@ export default function VibeScannerPage() {
         >
           <span
             style={{
-              color: '#b7e578',
+              color: '#ff2d36',
               fontSize: '11px',
               fontWeight: 800,
               letterSpacing: '2.4px',
@@ -161,7 +161,7 @@ export default function VibeScannerPage() {
               margin: '0 0 14px',
             }}
           >
-            VIBE <em style={{ fontStyle: 'normal', color: '#b7e578' }}>SCANNER</em>
+            VIBE <em style={{ fontStyle: 'normal', color: '#ff2d36' }}>SCANNER</em>
           </h1>
 
           <p
@@ -194,18 +194,18 @@ export default function VibeScannerPage() {
                   height: '148px',
                   borderRadius: '36px',
                   border: scanning
-                    ? '1.5px solid #b7e578'
+                    ? '1.5px solid #ff2d36'
                     : '1px solid rgba(255, 255, 255, 0.14)',
                   background: scanning
-                    ? 'radial-gradient(circle, rgba(183, 229, 120, 0.14) 0%, #13141b 75%)'
+                    ? 'radial-gradient(circle, rgba(255, 45, 54, 0.14) 0%, #13141b 75%)'
                     : '#13141b',
-                  color: scanning ? '#b7e578' : '#c7c8d0',
+                  color: scanning ? '#ff2d36' : '#c7c8d0',
                   display: 'grid',
                   placeItems: 'center',
                   cursor: 'pointer',
                   overflow: 'hidden',
                   boxShadow: scanning
-                    ? '0 0 36px rgba(183, 229, 120, 0.22)'
+                    ? '0 0 36px rgba(255, 45, 54, 0.22)'
                     : '0 18px 40px rgba(0, 0, 0, 0.4)',
                   transform: scanning ? 'scale(0.96)' : 'scale(1)',
                   transition: 'transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease',
@@ -224,7 +224,7 @@ export default function VibeScannerPage() {
                     right: 0,
                     bottom: 0,
                     height: `${progress}%`,
-                    background: 'rgba(183, 229, 120, 0.12)',
+                    background: 'rgba(255, 45, 54, 0.12)',
                     pointerEvents: 'none',
                   }}
                 />
@@ -238,8 +238,8 @@ export default function VibeScannerPage() {
                       right: '14px',
                       top: `${100 - progress}%`,
                       height: '2px',
-                      background: '#b7e578',
-                      boxShadow: '0 0 12px #b7e578',
+                      background: '#ff2d36',
+                      boxShadow: '0 0 12px #ff2d36',
                       pointerEvents: 'none',
                     }}
                   />
@@ -253,7 +253,7 @@ export default function VibeScannerPage() {
                   fontSize: '12px',
                   fontWeight: 800,
                   letterSpacing: '1.8px',
-                  color: scanning ? '#b7e578' : '#6f717f',
+                  color: scanning ? '#ff2d36' : '#6f717f',
                   fontVariantNumeric: 'tabular-nums',
                 }}
               >
@@ -267,7 +267,7 @@ export default function VibeScannerPage() {
                 maxWidth: '410px',
                 padding: '28px 24px',
                 borderRadius: '24px',
-                border: '1px solid rgba(183, 229, 120, 0.45)',
+                border: '1px solid rgba(255, 45, 54, 0.45)',
                 background: 'linear-gradient(155deg, #161822, #101117)',
                 boxShadow: '0 22px 50px rgba(0, 0, 0, 0.45)',
                 display: 'flex',
@@ -282,10 +282,10 @@ export default function VibeScannerPage() {
                   fontSize: '10px',
                   fontWeight: 800,
                   letterSpacing: '2px',
-                  color: '#b7e578',
+                  color: '#ff2d36',
                   padding: '5px 11px',
                   borderRadius: '999px',
-                  background: 'rgba(183, 229, 120, 0.1)',
+                  background: 'rgba(255, 45, 54, 0.1)',
                 }}
               >
                 {result.tag}
@@ -324,7 +324,7 @@ export default function VibeScannerPage() {
                   borderRadius: '999px',
                   border: '1px solid #2c2e3c',
                   background: '#13141b',
-                  color: '#b7e578',
+                  color: '#ff2d36',
                   fontSize: '13px',
                   fontWeight: 700,
                   cursor: 'pointer',

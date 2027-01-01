@@ -95,9 +95,9 @@ export default function Movies() {
                                 <strong>{selected?.title || 'YouTube video'}</strong>
                             </div>
                             {selected && selected.audioOnly ? (
-                                <div style={{ padding: '24px 18px', borderRadius: '14px', border: '1px solid rgba(183, 229, 120, 0.25)', background: 'rgba(183, 229, 120, 0.05)', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '12px', margin: '12px 0' }}>
+                                <div style={{ padding: '24px 18px', borderRadius: '14px', border: '1px solid rgba(255, 45, 54, 0.25)', background: 'rgba(255, 45, 54, 0.05)', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '12px', margin: '12px 0' }}>
                                     <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                                        <Volume2 size={20} color="#b7e578" />
+                                        <Volume2 size={20} color="#ff2d36" />
                                         <div>
                                             <div style={{ fontWeight: 600, fontSize: '0.95rem' }}>{isPlayingAudio ? 'Sound playing…' : 'Tap Play Sound'}</div>
                                             <div style={{ fontSize: '0.8rem', opacity: 0.7 }}>Video hidden · Audio mode</div>

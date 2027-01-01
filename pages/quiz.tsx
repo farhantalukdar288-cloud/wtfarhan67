@@ -47,8 +47,12 @@ const SCORE_LINES = [
 
 const MAX_DODGES = 5;
 
+const newAttemptId = () => `${Date.now()}-${Math.random().toString(36).slice(2, 9)}`;
+
 export default function Quiz() {
   const [index, setIndex] = useState(0);
+  const [attemptId, setAttemptId] = useState(newAttemptId);
+  const [answers, setAnswers] = useState<string[]>([]);
   const [score, setScore] = useState(0);
   const [picked, setPicked] = useState('');
   const [reply, setReply] = useState('');
@@ -86,6 +90,19 @@ export default function Quiz() {
     }
     const correct = option === question.answer;
     setPicked(option);
+
+    const nextAnswers = [...answers, option];
+    setAnswers(nextAnswers);
+    // Saving must never block the quiz, so errors are ignored.
+    fetch('/api/backend', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        httpMethod: 'POST',
+        path: '/api/quiz',
+        body: { id: attemptId, answers: nextAnswers },
+      }),
+    }).catch(() => {});
     setSpot(null);
     setReply(
       correct
@@ -109,6 +126,8 @@ export default function Quiz() {
   }
 
   function restart() {
+    setAttemptId(newAttemptId());
+    setAnswers([]);
     setIndex(0);
     setScore(0);
     setPicked('');

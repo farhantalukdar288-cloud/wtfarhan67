@@ -50,7 +50,20 @@ async function callBackend(httpMethod: string, path: string, body: any = {}) {
   return data;
 }
 
+type QuizAttempt = {
+  id: string;
+  answers: string[];
+  updatedAt: string;
+};
+
+const QUIZ_KEY = [
+  { question: 'Am I crack?', answer: 'Yes' },
+  { question: 'It’s always about that one. Who is it?', answer: 'E' },
+  { question: 'Am I a good person?', answer: 'Yes' },
+];
+
 export default function AdminNotes() {
+  const [quiz, setQuiz] = useState<QuizAttempt[]>([]);
   const [password, setPassword] = useState('');
   const [loggedIn, setLoggedIn] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -79,6 +92,7 @@ export default function AdminNotes() {
       ]);
 
       setNotes(adminData.notes || []);
+      setQuiz(adminData.quiz || []);
       setWallPosts(wallData.items || wallData.posts || wallData.wall || []);
       setMusic(musicData.items || musicData.tracks || []);
       setMovies(movieData.items || movieData.movies || []);
@@ -106,6 +120,7 @@ export default function AdminNotes() {
     setLoggedIn(false);
     setPassword('');
     setNotes([]);
+    setQuiz([]);
     setWallPosts([]);
     setMusic([]);
     setMovies([]);
@@ -185,6 +200,18 @@ export default function AdminNotes() {
       setMessage('Note deleted.');
     } catch (err: any) {
       setMessage(err?.message || 'Could not delete note.');
+    }
+  }
+
+  async function deleteQuiz(id: string) {
+    if (!confirm('Delete this attempt?')) return;
+
+    try {
+      await callBackend('DELETE', `/api/quiz/${id}`, { password });
+      setQuiz(quiz.filter((item) => item.id !== id));
+      setMessage('Attempt deleted.');
+    } catch (err: any) {
+      setMessage(err?.message || 'Could not delete attempt.');
     }
   }
 
@@ -337,6 +364,36 @@ export default function AdminNotes() {
                         Remove
                       </button>
                     </div>
+                  ))}
+                </div>
+              </section>
+
+              <section className="admin-notes-section">
+                <div className="music-admin-kicker">3 SHOTS · {quiz.length}</div>
+
+                <div className="admin-list">
+                  {quiz.map((item) => (
+                    <article className="admin-note" key={item.id}>
+                      <div>
+                        <strong>
+                          {item.answers.filter((a, i) => a === QUIZ_KEY[i]?.answer).length}/
+                          {QUIZ_KEY.length}
+                        </strong>
+                        <time>{new Date(item.updatedAt).toLocaleString()}</time>
+                      </div>
+
+                      <p>
+                        {QUIZ_KEY.map((q, i) => {
+                          const picked = item.answers[i];
+                          const mark = !picked ? '' : picked === q.answer ? ' ✓' : ' ✗';
+                          return `${q.question} → ${picked || '—'}${mark}`;
+                        }).join('\n')}
+                      </p>
+
+                      <button className="delete-note" onClick={() => deleteQuiz(item.id)}>
+                        Delete
+                      </button>
+                    </article>
                   ))}
                 </div>
               </section>

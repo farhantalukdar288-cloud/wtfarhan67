@@ -135,7 +135,7 @@ export default function KabirSnowAvatar() {
         sw.alpha *= 0.92;
         ctx.beginPath();
         ctx.arc(sw.x, sw.y, sw.radius, 0, Math.PI * 2);
-        ctx.strokeStyle = `rgba(183, 229, 120, ${sw.alpha.toFixed(3)})`;
+        ctx.strokeStyle = `rgba(255, 45, 54, ${sw.alpha.toFixed(3)})`;
         ctx.lineWidth = 2.5;
         ctx.stroke();
 
@@ -173,7 +173,7 @@ export default function KabirSnowAvatar() {
           ctx.beginPath();
           ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
           ctx.fillStyle = p.isAccent
-            ? `rgba(183, 229, 120, ${p.alpha.toFixed(2)})`
+            ? `rgba(255, 45, 54, ${p.alpha.toFixed(2)})`
             : `rgba(245, 250, 255, ${p.alpha.toFixed(2)})`;
           ctx.fill();
         }
@@ -332,7 +332,7 @@ export default function KabirSnowAvatar() {
             padding: '18px 28px',
             borderRadius: '22px',
             border: isReadyToPress
-              ? '1px solid rgba(183, 229, 120, 0.65)'
+              ? '1px solid rgba(255, 45, 54, 0.65)'
               : '1px solid rgba(255, 255, 255, 0.16)',
             background: 'rgba(19, 20, 27, 0.88)',
             backdropFilter: 'blur(10px)',
@@ -343,7 +343,7 @@ export default function KabirSnowAvatar() {
             alignItems: 'center',
             gap: '6px',
             boxShadow: isReadyToPress
-              ? '0 14px 36px rgba(183, 229, 120, 0.18)'
+              ? '0 14px 36px rgba(255, 45, 54, 0.18)'
               : '0 16px 38px rgba(0, 0, 0, 0.45)',
             userSelect: 'none',
             WebkitTapHighlightColor: 'transparent',
@@ -354,7 +354,7 @@ export default function KabirSnowAvatar() {
               fontSize: '18px',
               fontWeight: 800,
               letterSpacing: '-0.3px',
-              color: isReadyToPress ? '#b7e578' : '#f3f1ec',
+              color: isReadyToPress ? '#ff2d36' : '#f3f1ec',
             }}
           >
             {current.label}
@@ -396,7 +396,7 @@ export default function KabirSnowAvatar() {
               borderRadius: '999px',
               border: '1px solid #252733',
               background: '#13141b',
-              color: '#b7e578',
+              color: '#ff2d36',
               fontSize: '13px',
               fontWeight: 700,
               cursor: 'pointer',

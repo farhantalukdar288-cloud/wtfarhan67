@@ -1,60 +1,8 @@
 import type { NextApiRequest, NextApiResponse } from 'next';
-import { MASTER_PROFILE_RULES, MASTER_PROFILE_SEED } from '../../backend/master-profile';
 
 const SUPABASE_URL = (process.env.NEXT_PUBLIC_SUPABASE_URL || '').trim();
 const SUPABASE_KEY = (process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || '').trim();
-const GEMINI_KEY = (process.env.GEMINI_API_KEY || '').trim();
 const ADMIN_PASS = '20090401';
-const MODELS = ['gemini-3-flash-preview', 'gemini-2.5-pro'];
-
-const UNAVAILABLE_MSG = 'AI is currently unavailable. Please try again later.';
-
-async function callGeminiWithFallback(contents: Array<{ role: 'user' | 'model'; parts: Array<{ text: string }> }>) {
-  let lastError = 'Gemini API error';
-
-  for (const model of MODELS) {
-    for (let attempt = 0; attempt < 2; attempt++) {
-      const host = ['generativelanguage', 'googleapis', 'com'].join('.');
-      const endpoint = `https://${host}/v1beta/models/${model}:generateContent`;
-
-      const aiRes = await fetch(endpoint, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'x-goog-api-key': GEMINI_KEY,
-        },
-        body: JSON.stringify({ contents }),
-      });
-
-      const aiData = await aiRes.json();
-      if (aiRes.ok) {
-        return aiData;
-      }
-
-      const msg = String(aiData?.error?.message || `Gemini API error (${aiRes.status})`);
-      lastError = msg;
-
-      const isOverloaded =
-        aiRes.status === 429 ||
-        aiRes.status === 503 ||
-        /high demand|overloaded|unavailable|quota|capacity/i.test(msg);
-
-      if (isOverloaded && attempt === 0) {
-        await new Promise((r) => setTimeout(r, 800));
-        continue;
-      }
-
-      if (isOverloaded) {
-        break;
-      }
-
-      throw new Error(msg);
-    }
-  }
-
-  throw new Error(lastError);
-}
-
 async function sb(path: string, options: RequestInit = {}) {
   const res = await fetch(`${SUPABASE_URL}/rest/v1/${path}`, {
     ...options,
@@ -81,129 +29,6 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
   const cleanPath = String(path).split('?').at(0) || '';
 
   try {
-    // 1. AI Chat
-    if (cleanPath === '/api/chat' && httpMethod === 'POST') {
-      if (!GEMINI_KEY) {
-        return res.json({ text: UNAVAILABLE_MSG, reply: UNAVAILABLE_MSG });
-      }
-
-      const rawMsgs = Array.isArray(body.messages) ? body.messages : [];
-      const cleanMsgs = rawMsgs
-        .map((m: any) => ({
-          role: m?.role === 'assistant' ? 'model' : 'user',
-          text: String(m?.content ?? m?.text ?? '').trim(),
-        }))
-        .filter((m: any) => m.text.length > 0);
-
-      let lastUserText = '';
-      if (cleanMsgs.length > 0 && cleanMsgs.at(-1)?.role === 'user') {
-        lastUserText = cleanMsgs.at(-1)!.text;
-      } else {
-        lastUserText = String(body.message || body.prompt || '').trim() || 'Hello';
-      }
-
-      const historyMsgs =
-        cleanMsgs.length > 0 && cleanMsgs.at(-1)?.role === 'user'
-          ? cleanMsgs.slice(0, -1).slice(-10)
-          : cleanMsgs.slice(-10);
-
-      const serializedProfile = JSON.stringify(MASTER_PROFILE_SEED, null, 2);
-
-      const contents: Array<{ role: 'user' | 'model'; parts: Array<{ text: string }> }> = [
-        {
-          role: 'user',
-          parts: [
-            {
-              text: `SYSTEM RULES:\n${MASTER_PROFILE_RULES}\n\nMASTER PROFILE ABOUT FARHAN:\n${serializedProfile}`,
-            },
-          ],
-        },
-        {
-          role: 'model',
-          parts: [{ text: 'Understood. I will answer strictly as Farhan’s assistant using only these facts.' }],
-        },
-      ];
-
-      for (const item of historyMsgs) {
-        const prevRole = contents.at(-1)?.role;
-        if (prevRole !== item.role) {
-          contents.push({
-            role: item.role,
-            parts: [{ text: item.text }],
-          });
-        }
-      }
-
-      if (contents.at(-1)?.role === 'user') {
-        contents.at(-1)!.parts[0].text = `${contents.at(-1)!.parts[0].text}\n\n${lastUserText}`.trim();
-      } else {
-        contents.push({
-          role: 'user',
-          parts: [{ text: lastUserText }],
-        });
-      }
-
-      let reply = UNAVAILABLE_MSG;
-
-      try {
-        const aiData = await callGeminiWithFallback(contents);
-        reply =
-          aiData?.candidates?.at(0)?.content?.parts?.at(0)?.text ||
-          UNAVAILABLE_MSG;
-      } catch (aiErr: any) {
-        console.error('GEMINI ERROR:', aiErr?.message || aiErr);
-        reply = UNAVAILABLE_MSG;
-      }
-
-      if (body.sessionId) {
-        const savedMessages = [
-          ...rawMsgs,
-          { role: 'assistant', content: reply, createdAt: new Date().toISOString() },
-        ].slice(-50);
-
-        await sb('kv_store', {
-          method: 'POST',
-          headers: { Prefer: 'resolution=merge-duplicates,return=representation' },
-          body: JSON.stringify({
-            key: `chat:${body.sessionId}`,
-            value: {
-              sessionId: body.sessionId,
-              updatedAt: new Date().toISOString(),
-              device: body.device || {},
-              messages: savedMessages,
-            },
-          }),
-        });
-      }
-
-      return res.json({ text: reply, reply });
-    }
-
-    // 2. Chat Visits
-    if (cleanPath === '/api/chat-visits' && httpMethod === 'POST') {
-      const id = `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
-      await sb('kv_store', {
-        method: 'POST',
-        body: JSON.stringify({
-          key: `visit:${id}`,
-          value: {
-            id,
-            sessionId: body.sessionId,
-            startedAt: new Date().toISOString(),
-            device: body.device || {},
-          },
-        }),
-      });
-      return res.json({ ok: true });
-    }
-
-    if (cleanPath.startsWith('/api/chat-visits/') && httpMethod === 'DELETE') {
-      checkAdmin(body.password);
-      const id = cleanPath.replace('/api/chat-visits/', '');
-      await sb(`kv_store?key=eq.visit:${encodeURIComponent(id)}`, { method: 'DELETE' });
-      return res.json({ ok: true });
-    }
-
     // 3. Visitor Notes
     if (cleanPath === '/api/notes' && httpMethod === 'POST') {
       const id = `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
@@ -357,11 +182,19 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
       const tag = allowedTags.includes(rawTag) ? rawTag : '3AM Thought';
       const id = `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
 
+      // Vercel adds the visitor's country; the time zone comes from the browser.
+      const countryHeader = String(req.headers['x-vercel-ip-country'] || '');
+      const country = /^[A-Z]{2}$/.test(countryHeader) ? countryHeader : '';
+      const rawZone = String(body.timeZone || '');
+      const timeZone = /^[A-Za-z0-9_+\-\/]{1,64}$/.test(rawZone) ? rawZone : '';
+
       const post = {
         id,
         alias,
         tag,
         message,
+        country,
+        timeZone,
         likes: 0,
         createdAt: new Date().toISOString(),
       };

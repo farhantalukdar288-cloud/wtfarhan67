@@ -1,3 +1,5 @@
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Roboto+Condensed:wght@400;600;800&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -8,8 +10,8 @@
   --text: #f3f1ec;
   --muted: #9c9ea9;
   --line: #252733;
-  --accent: #b7e578;
-  --accent-soft: rgba(183, 229, 120, 0.12);
+  --accent: #ff2d36;
+  --accent-soft: rgba(255, 45, 54, 0.12);
   --ease-aesthetic: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -40,7 +42,7 @@
 html,
 body {
   margin: 0;
-  background: radial-gradient(circle at 50% -10%, rgba(183, 229, 120, 0.045), transparent 55%), var(--bg);
+  background: radial-gradient(circle at 50% -10%, rgba(255, 45, 54, 0.045), transparent 55%), var(--bg);
   color: var(--text);
   font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Arial, Helvetica, sans-serif;
   -webkit-font-smoothing: antialiased;
@@ -153,12 +155,12 @@ a {
 
 .primary {
   background: var(--accent);
-  color: #10120c;
+  color: #ffffff;
 }
 
 .primary:hover:not(:disabled) {
   transform: translateY(-2px);
-  box-shadow: 0 10px 24px rgba(183, 229, 120, 0.14);
+  box-shadow: 0 10px 24px rgba(255, 45, 54, 0.14);
 }
 
 .secondary {
@@ -258,7 +260,7 @@ a {
   height: 7px;
   border-radius: 50%;
   background: var(--accent);
-  box-shadow: 0 0 8px rgba(183, 229, 120, 0.35);
+  box-shadow: 0 0 8px rgba(255, 45, 54, 0.35);
 }
 
 .clear-chat {
@@ -317,7 +319,7 @@ a {
 .chat-message.user {
   align-self: flex-end;
   background: var(--accent);
-  color: #10120c;
+  color: #ffffff;
   border-bottom-right-radius: 6px;
 }
 
@@ -362,7 +364,7 @@ a {
   border: 0;
   border-radius: 16px;
   background: var(--accent);
-  color: #10120c;
+  color: #ffffff;
   display: grid;
   place-items: center;
   cursor: pointer;
@@ -882,7 +884,7 @@ a {
   width: 520px;
   height: 520px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(183, 229, 120, 0.06), transparent 68%);
+  background: radial-gradient(circle, rgba(255, 45, 54, 0.06), transparent 68%);
   pointer-events: none;
 }
 
@@ -907,7 +909,7 @@ a {
   place-items: center;
   width: 30px;
   height: 30px;
-  border: 1px solid #353d2c;
+  border: 1px solid #5c2428;
   border-radius: 50%;
   font-size: 10px;
 }
@@ -915,7 +917,7 @@ a {
 .interest-kicker i {
   width: 22px;
   height: 1px;
-  background: #434c38;
+  background: #5c2428;
 }
 
 .interest-intro h1 {
@@ -1482,9 +1484,9 @@ a {
 
 .device-info-button:hover,
 .device-info-button.open {
-  border-color: #535c46;
+  border-color: #5c2428;
   color: var(--accent);
-  background: #151a11;
+  background: #1f0b0d;
 }
 
 .device-info-button span {
@@ -1587,8 +1589,8 @@ a {
 
 .admin-chat-message.user {
   justify-self: end;
-  background: #171e10;
-  border-color: #364229;
+  background: #1f0b0d;
+  border-color: #5c2428;
 }
 
 .admin-chat-message.assistant {
@@ -1769,9 +1771,9 @@ footer {
   width: calc(100% - 28px);
   margin: 14px;
   padding: 16px 18px;
-  border: 1px solid #32392b;
+  border: 1px solid #5c2428;
   border-radius: 17px;
-  background: linear-gradient(135deg, #151a11, #101117);
+  background: linear-gradient(135deg, #1f0b0d, #101117);
   color: var(--text);
   text-align: left;
   cursor: pointer;
@@ -2829,3 +2831,153 @@ textarea,
   min-height: 175px;
 }
 
+
+/* ===== Red comic theme ===== */
+:root {
+  --bg: #0b0b0d;
+  --card: #151518;
+  --text: #ffffff;
+  --muted: #b9b9c0;
+  --line: #2e2e34;
+  --accent: #ff2d36;
+  --accent-soft: rgba(255, 45, 54, 0.18);
+}
+html,
+body {
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(rgba(255, 45, 54, 0.13) 1px, transparent 1.6px),
+    radial-gradient(circle at 50% -10%, rgba(237, 29, 36, 0.35), transparent 55%);
+  background-size: 14px 14px, 100% 100%;
+  font-family: 'Roboto Condensed', 'Arial Narrow', Arial, sans-serif;
+}
+h1,
+h2,
+.navlinks,
+.primary,
+.secondary,
+.quiz-score {
+  font-family: 'Bebas Neue', Impact, 'Arial Narrow', sans-serif;
+  font-weight: 400 !important;
+  letter-spacing: 1px !important;
+}
+.navlinks {
+  font-size: 20px;
+}
+.nav {
+  border-bottom: 3px solid var(--accent);
+}
+.primary,
+.secondary {
+  border-radius: 4px;
+  font-size: 22px;
+}
+.primary {
+  background: #d9141b;
+}
+.secondary {
+  border: 2px solid #fff;
+}
+.hero {
+  padding: 60px 0 44px;
+}
+.hero h1 em,
+.inner h1 em {
+  text-shadow: 4px 4px 0 rgba(0, 0, 0, 0.6);
+}
+
+/* Home layout: big tiles, small icon row, tall cards */
+.cards.tiles,
+.cards.row,
+.cards.posters {
+  display: grid;
+  gap: 14px !important;
+  padding-bottom: 14px;
+}
+.cards.tiles {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.cards.tiles .big {
+  grid-column: span 2;
+}
+.cards.row {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.cards.posters {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  padding-bottom: 60px;
+}
+.cards article.snow-card {
+  border: 2px solid #000 !important;
+  border-top: 5px solid var(--accent) !important;
+  border-radius: 6px;
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.5) !important;
+}
+.cards article.snow-card::before,
+.cards article.snow-card::after {
+  display: none !important;
+}
+.cards .magnet-card {
+  border: 0;
+  border-radius: 0;
+  background: #151518;
+}
+.cards .tile .magnet-card {
+  min-height: 250px;
+  background: linear-gradient(160deg, #3a0a0d, #151518 70%);
+}
+.cards .tile.big .magnet-card {
+  background: linear-gradient(140deg, #d9141b, #4a070a 75%);
+}
+.cards .tile.big p,
+.cards .tile.big a,
+.cards .tile.big .num {
+  color: #fff;
+}
+.cards .poster .magnet-card {
+  min-height: 340px;
+  justify-content: flex-end;
+  background: linear-gradient(180deg, #7d0f14, #151518 65%);
+}
+.cards h2 {
+  margin: 14px 0 8px;
+  font-size: 32px;
+  line-height: 1;
+}
+.card-icon {
+  width: 34px;
+  height: 34px;
+  margin-bottom: 14px;
+  color: #fff;
+}
+.cards .poster .card-icon {
+  width: 72px;
+  height: 72px;
+  margin: 10px auto auto;
+}
+.cards .mini .magnet-content {
+  align-items: center;
+  text-align: center;
+}
+.cards .mini .magnet-card {
+  padding: 18px 8px;
+}
+.cards .mini h2 {
+  font-size: 24px;
+}
+
+@media (max-width: 700px) {
+  .cards.tiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .cards .tile .magnet-card {
+    padding: 18px 14px;
+  }
+  .cards .mini p {
+    display: none;
+  }
+  .cards .poster .magnet-card {
+    padding: 18px 14px;
+    min-height: 300px;
+  }
+}
